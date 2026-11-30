@@ -18,15 +18,15 @@ conda activate robodiff
 python -m pip install --no-deps huggingface-hub==0.25.2
 python -m pip install -e .
 
-mkdir -p data/robomimic/datasets/square/ph
-cd data/robomimic/datasets/square/ph
-curl -fL --retry 3 -o image_abs.hdf5.part \
-  https://huggingface.co/datasets/ChaoyiPan/mip-dataset/resolve/a5f797bfab3ded947014e63bae8a8c7a0c043951/robomimic/square/ph/image_abs.hdf5
-echo 'd0e920db1b4d637d5607eb06e212e60b51585c4c64215e84db17d7fde3c65741  image_abs.hdf5.part' | sha256sum -c - && mv image_abs.hdf5.part image_abs.hdf5
-cd ../../../../..
+dataset_dir=data/robomimic/datasets/square/ph
+mkdir -p "$dataset_dir"
+curl -fL --retry 3 -o "$dataset_dir/image.hdf5" \
+  https://downloads.cs.stanford.edu/downloads/rt_benchmark/square/ph/image.hdf5
+python diffusion_policy/scripts/robomimic_dataset_conversion.py \
+  -i "$dataset_dir/image.hdf5" -o "$dataset_dir/image_abs.hdf5" -n 4
 ```
 
-This is a preconverted copy of the proficient-human demonstrations with absolute action targets. The project's original dataset hash was not recorded. To convert the original relative-action dataset yourself, use the [upstream conversion script](diffusion_policy/scripts/robomimic_dataset_conversion.py). [RoboMimic dataset documentation](https://robomimic.github.io/docs/v0.2/datasets/robomimic_v0.1.html)
+The September run used this Stanford release and converted all 200 demonstrations with the pinned simulator. The converter restores the recorded simulator states and reads the OSC target pose for each demonstrated control. Preserve the input and output hashes with the run. Newer Square datasets can carry different simulator XML and controller definitions. [RoboMimic legacy dataset documentation](https://robomimic.github.io/docs/v0.2/datasets/robomimic_v0.1.html)
 
 ## Train and evaluate
 
@@ -55,4 +55,4 @@ This check takes two windows from the first demonstration, normalizes from that 
 
 ## Historical experiment
 
-The September experiment record reports that each policy achieved maximum reward 1 on all five test seeds. Its evaluated checkpoint epoch cannot be established from the saved commands alone. Five successes per variant do not establish a performance advantage for memory. The [new CPU integration record](reproduction/cpu-smoke.json) contains the measured losses, memory gradient norms, action shapes and data hash. Both variants passed three gradient updates and 100-step sampling on the same two demonstration windows. This record measures the offline path only.
+The September experiment record reports that each policy achieved maximum reward 1 on all five test seeds. Its evaluated checkpoint epoch cannot be established from the saved commands alone. Five successes per variant do not establish a performance advantage for memory. The [new CPU integration record](reproduction/cpu-smoke.json) contains the measured losses, memory gradient norms, action shapes and data hash. Both variants passed three gradient updates and 100-step sampling on the same two demonstration windows. The file for that offline check came from the [Robosuite 1.5.1 Square PH mirror](https://huggingface.co/datasets/ChaoyiPan/mip-dataset/blob/a5f797bfab3ded947014e63bae8a8c7a0c043951/robomimic/square/ph/image_abs.hdf5). Its controller and simulator metadata differ from the legacy training recipe above.
