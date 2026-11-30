@@ -55,4 +55,4 @@ This check takes two windows from the first demonstration, normalizes from that 
 
 ## Historical experiment
 
-The September experiment record reports that each policy achieved maximum reward 1 on all five test seeds. Its evaluated checkpoint epoch cannot be established from the saved commands alone. Five successes per variant do not establish a performance advantage for memory. Current reproduction measurements are recorded separately.
+The September experiment record reports that each policy achieved maximum reward 1 on all five test seeds. Its evaluated checkpoint epoch cannot be established from the saved commands alone. Five successes per variant do not establish a performance advantage for memory. The [new CPU integration record](reproduction/cpu-smoke.json) contains the measured losses, memory gradient norms, action shapes and data hash. Both variants passed three gradient updates and 100-step sampling on the same two demonstration windows. This record measures the offline path only.

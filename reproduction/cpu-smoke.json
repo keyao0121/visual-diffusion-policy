@@ -1,0 +1,47 @@
+{
+  "dataset_sha256": "d0e920db1b4d637d5607eb06e212e60b51585c4c64215e84db17d7fde3c65741",
+  "demonstration": "demo_0",
+  "device": "cpu",
+  "torch_version": "2.11.0",
+  "seed": 42,
+  "inference_steps": 100,
+  "unet_widths": [
+    32,
+    64,
+    128
+  ],
+  "batch_size": 2,
+  "normalization": "demo_0",
+  "variants": {
+    "baseline": {
+      "losses": [
+        1.2097265720367432,
+        1.152908444404602,
+        1.1429636478424072
+      ],
+      "memory_gradient_norms": [],
+      "action_shape": [
+        2,
+        8,
+        10
+      ]
+    },
+    "memory": {
+      "losses": [
+        1.1726133823394775,
+        1.0147334337234497,
+        0.9478788375854492
+      ],
+      "memory_gradient_norms": [
+        1.277454137802124,
+        0.5749138593673706,
+        0.2200496345758438
+      ],
+      "action_shape": [
+        2,
+        8,
+        10
+      ]
+    }
+  }
+}
