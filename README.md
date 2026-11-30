@@ -10,12 +10,16 @@ Each observation contains two 84 × 84 RGB images, end-effector position and qua
 
 ## Environment and data
 
-Use the upstream Linux environment with MuJoCo 2.1, RoboMimic 0.2.0, the pinned Robosuite revision and offscreen rendering. The environment file pins the original PyTorch and diffusion scheduler versions. The upstream README describes native packages required by MuJoCo. Install a compatible Hugging Face Hub version for the legacy scheduler.
+Use the upstream Linux environment with MuJoCo 2.1, RoboMimic 0.2.0, the pinned Robosuite revision and offscreen rendering. The environment file pins the original PyTorch and diffusion scheduler versions. Install the MuJoCo native dependencies listed in the upstream README and extract the Linux MuJoCo 2.1 distribution before creating the environment. Set the path below to that installation. The legacy scheduler and W&B logger use older Hugging Face Hub and Sentry APIs.
 
 ```bash
+export MUJOCO_PATH="$HOME/.mujoco/mujoco210"
+export MUJOCO_PY_MUJOCO_PATH="$MUJOCO_PATH"
+export MUJOCO_PLUGIN_PATH="$MUJOCO_PATH/bin"
+export LD_LIBRARY_PATH="$MUJOCO_PATH/bin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 conda env create -f conda_environment.yaml
 conda activate robodiff
-python -m pip install --no-deps huggingface-hub==0.25.2
+python -m pip install --no-deps huggingface-hub==0.25.2 sentry-sdk==1.45.1
 python -m pip install -e .
 
 dataset_dir=data/robomimic/datasets/square/ph
@@ -56,7 +60,9 @@ This check takes two windows from the first demonstration, normalizes from that 
 
 ## Closed-loop integration check on the legacy data
 
-Four full demonstrations from the Stanford file (523 transitions) were converted with the legacy OSC controller. Each policy received one optimizer update with a batch of four and U-Net widths 32/64/128. The evaluation loaded the final EMA checkpoint in a separate process and ran seed 100000 for 400 steps with 100 denoising steps. Both policies scored 0/1. This exercises the complete training and simulation path at a deliberately small training budget. [Training and rollout measurements](reproduction/legacy-closed-loop.json)
+The measured Linux integration used Python 3.9, PyTorch 2.4.1+cu121, torchvision 0.19.1, diffusers 0.11.1, PyTorch3D 0.7.0, RoboMimic 0.2.0, the pinned Robosuite 1.2.0 revision and free-mujoco-py 2.1.6. Offscreen images were rendered through OSMesa.
+
+Four full demonstrations from the Stanford file (523 transitions) were converted with the legacy OSC controller. Replaying the converted expert actions of demo_0 from its recorded simulator state produced a maximum reward of 1.0. Each learned policy received one optimizer update with a batch of four and U-Net widths 32/64/128. The evaluation loaded the final EMA checkpoint in a separate process and ran seed 100000 for 400 steps with 100 denoising steps. Both policies scored 0/1. This exercises the complete training and simulation path at a deliberately small training budget. [Training and rollout measurements](reproduction/legacy-closed-loop.json)
 
 ## Historical experiment
 
