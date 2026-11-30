@@ -138,3 +138,8 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local Square training runs and checkpoints
+/square-run.*/
+*.ckpt
+*.hdf5

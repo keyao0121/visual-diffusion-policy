@@ -1,0 +1,33 @@
+defaults:
+  - train_diffusion_unet_image_workspace
+  - override task: square_image_abs
+  - _self_
+
+training:
+  seed: 42
+  resume: false
+  num_epochs: 500
+  use_ema: true
+  rollout_every: 100
+  checkpoint_every: 100
+  sample_every: 999999
+
+policy:
+  num_inference_steps: 8
+
+task:
+  env_runner:
+    n_train: 1
+    n_train_vis: 0
+    n_test: 5
+    n_test_vis: 0
+    n_envs: 1
+    max_steps: 400
+
+logging:
+  mode: disabled
+
+checkpoint:
+  save_final_ckpt: true
+  topk:
+    k: 0

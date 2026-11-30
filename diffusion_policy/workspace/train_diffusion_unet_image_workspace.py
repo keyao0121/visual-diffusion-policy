@@ -288,6 +288,10 @@ class TrainDiffusionUnetImageWorkspace(BaseWorkspace):
                 self.global_step += 1
                 self.epoch += 1
 
+        # Keep the weights after the last optimizer update for the final rollout.
+        if cfg.checkpoint.get("save_final_ckpt", False):
+            self.save_checkpoint(tag="final", use_thread=False)
+
 @hydra.main(
     version_base=None,
     config_path=str(pathlib.Path(__file__).parent.parent.joinpath("config")), 
