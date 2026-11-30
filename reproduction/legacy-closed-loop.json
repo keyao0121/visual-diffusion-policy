@@ -1,0 +1,77 @@
+{
+  "code_commit": "5041f9a8be70bb15720505e60198c9634e0744be",
+  "simulator": "robosuite 1.2.0 (cheng-chi 277ab95), free-mujoco-py 2.1.6",
+  "torch": "2.4.1+cu121",
+  "device": "cpu",
+  "source": "Stanford rt_benchmark/square/ph/image.hdf5",
+  "selected_demos": [
+    "demo_0",
+    "demo_1",
+    "demo_2",
+    "demo_3"
+  ],
+  "selected_transitions": 523,
+  "relative_subset_sha256": "a037f1b638c954285b7d9a9a9669af2b09da0547e07b916f3c43e04ec18a2c1a",
+  "absolute_subset_sha256": "054a3fdd861dc4afd5a40dce2a8e8e79efff9af64b6521f6152d3c3a49bba324",
+  "training": {
+    "optimizer_updates": 1,
+    "seed": 42,
+    "batch_size": 4,
+    "unet_widths": [
+      32,
+      64,
+      128
+    ],
+    "ema": true,
+    "periodic_inference_steps": 8
+  },
+  "evaluation": {
+    "episode_limit": 400,
+    "completed_steps": 400,
+    "seeds": [
+      100000
+    ]
+  },
+  "variants": {
+    "baseline": {
+      "final_training_log": {
+        "train_loss": 1.2355307340621948,
+        "global_step": 0,
+        "epoch": 0,
+        "lr": 2.0000000000000002e-07,
+        "test/sim_max_reward_100000": 0.0,
+        "test/mean_score": 0.0,
+        "val_loss": 1.1714510917663574,
+        "train_action_mse_error": 0.6688297986984253
+      },
+      "final_rollout": {
+        "checkpoint_epoch": 1,
+        "global_step": 2,
+        "inference_steps": 100,
+        "sampling_seed": 42,
+        "test/mean_score": 0.0,
+        "test/sim_max_reward_100000": 0.0
+      }
+    },
+    "memory": {
+      "final_training_log": {
+        "train_loss": 1.12794029712677,
+        "global_step": 0,
+        "epoch": 0,
+        "lr": 2.0000000000000002e-07,
+        "test/sim_max_reward_100000": 0.0,
+        "test/mean_score": 0.0,
+        "val_loss": 1.2699083089828491,
+        "train_action_mse_error": 0.7087483406066895
+      },
+      "final_rollout": {
+        "checkpoint_epoch": 1,
+        "global_step": 2,
+        "inference_steps": 100,
+        "sampling_seed": 42,
+        "test/mean_score": 0.0,
+        "test/sim_max_reward_100000": 0.0
+      }
+    }
+  }
+}

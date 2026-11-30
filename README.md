@@ -22,6 +22,7 @@ dataset_dir=data/robomimic/datasets/square/ph
 mkdir -p "$dataset_dir"
 curl -fL --retry 3 -o "$dataset_dir/image.hdf5" \
   https://downloads.cs.stanford.edu/downloads/rt_benchmark/square/ph/image.hdf5
+echo '8901b2e4546c59d57436e2dcad4ba643c806ae3db0133b4bd1859236a0f4eae0  '"$dataset_dir/image.hdf5" | sha256sum -c -
 python diffusion_policy/scripts/robomimic_dataset_conversion.py \
   -i "$dataset_dir/image.hdf5" -o "$dataset_dir/image_abs.hdf5" -n 4
 ```
@@ -52,6 +53,10 @@ python -m reproduction.smoke data/robomimic/datasets/square/ph/image_abs.hdf5 sm
 ```
 
 This check takes two windows from the first demonstration, normalizes from that demonstration, and uses smaller U-Net widths. For each variant it runs three gradient updates and samples an eight-action chunk with 100 denoising steps. It also checks for a finite, nonzero gradient in the memory projection. Task success requires a separate closed-loop simulator evaluation.
+
+## Closed-loop integration check on the legacy data
+
+Four full demonstrations from the Stanford file (523 transitions) were converted with the legacy OSC controller. Each policy received one optimizer update with a batch of four and U-Net widths 32/64/128. The evaluation loaded the final EMA checkpoint in a separate process and ran seed 100000 for 400 steps with 100 denoising steps. Both policies scored 0/1. This exercises the complete training and simulation path at a deliberately small training budget. [Training and rollout measurements](reproduction/legacy-closed-loop.json)
 
 ## Historical experiment
 
